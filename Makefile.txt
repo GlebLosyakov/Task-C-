@@ -1,0 +1,32 @@
+# Компилятор
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra -pthread -fvisibility=hidden
+LDFLAGS = -pthread
+
+# Директории
+SRC_DIR = .
+BIN_DIR = bin
+
+# Исходные файлы и объектные файлы
+SRCS = $(SRC_DIR)/Logger.cpp $(SRC_DIR)/main.cpp
+OBJS = $(SRCS:.cpp=.o)
+
+# Имя исполняемого файла
+TARGET = $(BIN_DIR)/app
+
+# Цель по умолчанию
+all: $(TARGET)
+
+$(TARGET): $(OBJS) | $(BIN_DIR)
+	$(CXX) $(CXXFLAGS) $(LDFLAGS) -o $@ $^
+
+$(BIN_DIR):
+	mkdir -p $(BIN_DIR)
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+clean:
+	rm -rf $(BIN_DIR) *.o
+
+.PHONY: all clean
